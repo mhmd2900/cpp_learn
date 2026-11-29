@@ -5,14 +5,25 @@ using namespace std ;
 
 class clsemployee 
 {
-private :
-static int bonus ;
+private :                    // hide from all derived classess
+static int _bonus ;
 
-protected :
+protected :                  // hide from developer
+int salary = 0 ;
 
+public :
+static int count  ;
+int id ;
+string name ;
+
+void print_salary ( )
+{
+cout << " employee salary is " << salary * _bonus << endl ;
+}
 
 };
-int clsemployee::bonus = 1 ;
+int clsemployee::_bonus = 1 ;
+int clsemployee::count = 0 ;
 
 
 
