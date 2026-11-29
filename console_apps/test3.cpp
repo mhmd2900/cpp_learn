@@ -9,9 +9,9 @@ private :                    // hide from all derived classess
     static int _bonus ;
 
 protected :                  // hide from developer
-    int doctor_salary = 15000 ;
-    int worker_salary = 3000 ;
-
+    // int doctor_salary = 15000 ;
+    // int worker_salary = 3000 ;
+       int salary = 0 ;
 public :
 
     clsemployees () 
@@ -44,6 +44,7 @@ class clsdoctors : public clsemployees
 {
 protected :                  
     int doctor_salary = 15000 ;
+    static int doctor_bonus ;
 
 
 public :
@@ -58,10 +59,11 @@ int doctor_id = 200 ;
 string doctor_name ;
 void  print_salary ( )
 {
-cout << " doctor salary is " << clsemployees::doctor_salary * clsemployees_bonus << endl ;
+cout << " doctor salary is " << doctor_salary * clsemployees_bonus << endl ;
 }
 };
-
+int clsdoctors::doctor_bonus = 1 ;
+int clsdoctors::doctor_count = 0 ;
 
 
 
