@@ -13,9 +13,14 @@ protected :                  // hide from developer
 
 public :
 
-    clsemployees () {}
-    clsemployees ( string employee_name )
+    clsemployees () 
+    {
+    employee_count ++ ;
+    employee_id += employee_count ;
+    }
+    clsemployees ( string name )
     {  
+    employee_name = name ;
     employee_count ++ ;
     employee_id += employee_count ;
     }
@@ -37,24 +42,35 @@ int clsemployees::employee_count = 0 ;
 class clsdoctors : public clsemployees
 {
 public :
-
+    clsdoctors ( string name )
+    {  
+    doctor_name = name ;
+    doctor_count ++ ;
+    doctor_id += doctor_count ;
+    }
 static int doctor_count  ;
-int employee_id = 100 ;
-string employee_name ;
+int doctor_id = 200 ;
+string doctor_name ;
 void  print_salary ( )
 {
-cout << " employee salary is " << salary * _bonus << endl ;
+cout << " doctor salary is " << clsemployees::salary * clsemployees_bonus << endl ;
 }
-
-
-
 };
+
+
+
+
 class clsworkers : public clsemployees
 {
 
 
 
 };
+
+
+
+
+
 class clsauditors : protected clsemployees
 {
 
