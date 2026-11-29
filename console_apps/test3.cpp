@@ -3,80 +3,105 @@
 #include<vector>
 using namespace std ;
 
-class clspersons                     //////////////////////////
+
+
+class cls1 
 {
-   // protected : 
-    string _name ;
-    int _id = 1000 ;
-    static int _count ;
+private :
+int priv1 = 1 ;
 
-    public :
-    clspersons () {}  
-    clspersons ( string name , int id ) 
-    {
-    _name = name ;
-    _count++ ;
-    _id += _count ;
-    }
-    static void get_count ()
-    {
-    cout << _count << endl ;    
-    }
-    void get_id ()
-    {
-    cout << _id << endl ;    
-    }
-    void print (){ cout <<"print\n";}
-};
-int clspersons::_count = 0 ;
-
-
-class clsdoctors  : public clspersons  //////////////////////////
-{
-int _num ;
-string _department ;
+protected :
+int prot1 = 2 ;
 
 public :
-// clsdoctors ( string department , string name ) : clspersons ( name ) 
-// {
-// _department = department ;
-// }
+int pub1 = 3 ;
+};
 
-clsdoctors ( int num ) 
+
+
+class cls2 : public cls1 
 {
-cout << " num\n";
-}
-    void print (int n){ 
-        clspersons::print();
-        cout <<"print 2 \n";}
+private :
+int priv2 = 11 ;
 
+protected :
+int prot2 = 22 ;
+
+public :
+int pub2 = 33 ;
+};
+
+
+
+
+class cls3 : protected cls1 
+{
+private :
+int priv3 = 111 ;
+
+protected :
+int prot3 = 222 ;
+
+public :
+int pub3 = 333 ;
+};
+
+
+class cls4  : private cls1 
+{
+private :
+int priv4 = 1111 ;
+
+protected :
+int prot4 = 2222 ;
+
+public :
+int pub4 = 3333 ;
 
 };
+
+
+
+
+
+class clstest  : public cls3
+{
+private :
+int priv5 = cls1::prot1 ;
+
+protected :
+int prot5 = 22222 ;
+
+public :
+int pub5 = 33333 ;
+};
+
+
+
+class clstest2  : public clstest
+{
+private :
+int priv5 = cls1::prot1   ;
+
+protected :
+int prot5 = 22222 ;
+
+public :
+int pub5 = 33333 ;
+};
+
 
 int main()
 {
 
-// clsdoctors doctor[5] = { { "ali" , "surgery "} , { "ahmed" , "surgery " } , { "khaled" , "surgery " } , 
-//                          { "mohab" , "surgery " } , { "hind" , "surgery " }} ;
-
-// doctor[0].get_count();
-// doctor[1].get_count();
-// doctor[2].get_count();
-// doctor[3].get_count();
-// doctor[4].get_count();
-// clspersons::get_count();
-
-// doctor[0].get_id();
-// doctor[1].get_id();
-// doctor[2].get_id();
-// doctor[3].get_id();
-// doctor[4].get_id();
-// doctor[2].get_id();
-
-clsdoctors doctor(44) ;
-doctor.print(77);
-doctor.clspersons::print();
-doctor.get_id();
+cls1 main_cls ;
+cls2 main_public ;
+cls3 main_protected ;
+cls4 main_private ;
+clstest main_test ;
+cout << main_cls.pub1 << endl ;
+cls1* base_pointer = &main_public ;
+cout << base_pointer->pub1  ;
 }
 
 

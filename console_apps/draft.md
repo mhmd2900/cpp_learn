@@ -1,8 +1,15 @@
 
-// constructor
-// vector of classes
-// static , static const   
-// static function on top of static variables
+// static vs instance member
+// static vs instance member method
+// overloading constructor
+
+
+// hierarchial inheritence
+// protected inheritence 
+// virtual functions + vector of upcasted classes + separate function for upcasted classes
+
+
+polymorphism : upcasting , virtual functions
 
 
 

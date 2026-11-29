@@ -3,111 +3,177 @@
 #include<vector>
 using namespace std ;
 
-
-
-class clspersons 
+class clsdoctors 
 {
 protected :
-int _id = 1000 ;
-string _first_name ;
-string _last_name ;
-string _email ;
-static int _count ;
-
-void print ( )
-{
-cout << " INFO   \n";
-cout << "_______________________________\n";
-cout << " name  is " << _first_name << " " << _last_name << endl ;
-cout << " email is " << _email << endl ;
-cout << "_______________________________\n";
-}
-
-
-
+    string _doctor_name ;
+    int _doctor_id = 1000;
+    static int _doctor_count ;
 public :
-    clspersons ( string first , string last , string email )
+    clsdoctors () {
+    cout << " empty constructor of doctors \n";
+    //_count ++ ;
+    //_id += _count ;
+    };
+
+    clsdoctors ( string name )
     {
-    _first_name = first ;
-    _last_name = last ;
-    _email = email ;
-    _count ++ ;
-    _id += _count ;
+    cout << " filled constructor of doctors \n";
+    _doctor_count ++ ;
+    _doctor_id += _doctor_count ;
+    _doctor_name = name ;
     }
 
-        clspersons ()
+    static void print_count ( )
     {
-
+    cout << "count is " << _doctor_count << endl ;
     }
 
-    static int get_count ()
+    void print_all ( )
     {
-    return _count ;
+    cout << "count is " << _doctor_count << endl ;
+    cout << "id is " << _doctor_id << endl ;
     }
-
-    void show_id ()
-    {
-    cout << _id << endl;
-    }
-
-    void set_firstname ( string first )
-    {
-    _first_name = first ;
-    }
-    void set_lastname ( string last )
-    {
-    _last_name = last ;
-    }
-    void show_name ( )
-    {
-    cout << _first_name << " " << _last_name << endl ;
-    print();
-    }
-
-    void set_email ( string email )
-    {
-    _email = email ;
-    }
-    void show_email ( string message )
-    {
-    cout << " subject  :  " << message << endl << "  was sent successfully to  ";
-    cout << _email << endl ;
+            
+    void get_doctor_id ()
+    { 
+    cout <<  "doctor id is " <<  _doctor_id << endl ;
     }
 };
+int clsdoctors::_doctor_count = 0 ;
 
-int clspersons::_count = 0 ;
 
-
-class clsstudents : public clspersons 
+class clssurgeons : public clsdoctors
 {
+private :
+    string _surgoen_name ;
+    int _surgeon_id = 200 ;
+    static int _surgeon_count ;
 public :
-int _salary = _id ;
-clsstudents (  string first , string last , string email , int salary ) : clspersons ( first , last , email )
-{
-_salary = salary ;
-}
+    clssurgeons () { cout << " empty constructor of surgeons \n"; }
+    clssurgeons ( string surgeon_name ) 
+    {
+    cout << " small constructor of surgeons \n";
+    _surgeon_count ++ ;
+    _surgeon_id += _surgeon_count ;
+    _surgoen_name = surgeon_name ;
+    }
+
+    clssurgeons ( string surgeon_name , string doctor_name ) : clsdoctors ( doctor_name )
+    {
+    cout << " filled constructor of surgeons \n";
+    _surgeon_count ++ ;
+    _surgeon_id += _surgeon_count ;
+    _surgoen_name = surgeon_name ;
+    }
+
+    static void print_count ( )
+    {
+    cout << " surgeons count is " << _surgeon_count << "\t";
+    cout << " ----  and the doctors ";
+    clsdoctors::print_count();
+    }
+
+    void print_all ( )
+    {
+    cout << "count is " << _surgeon_count << endl ;
+    cout << "id is " << _surgeon_id << endl ;
+    cout << " ----  and the main all \n";
+    clsdoctors::print_all();
+    }
+
+    void get_surgeon_id ()
+    { 
+    cout << "surgeon id is " << _surgeon_id << endl ;
+    }
+
+    void get_doctor_id ()
+    { 
+    cout <<  "doctor id is " <<  clsdoctors::_doctor_id << endl ;
+    }
 };
+int clssurgeons::_surgeon_count = 0 ;             
+
+
+
+class clsresidents : public clssurgeons
+{
+private :
+    string _resident_name ;
+    int _resident_id = 500 ;
+    static int _resident_count ;
+
+public :
+
+    clsresidents () { cout << " empty constructor of residents \n"; }
+
+    clsresidents ( string resident_name ) 
+    {
+    cout << " small constructor of residents \n";
+    _resident_name = resident_name ;
+    _resident_count ++ ;
+    _resident_id += _resident_count ;
+    }
+
+    clsresidents ( string resident_name , string surgeon_name , string doctor_name ) : clssurgeons (surgeon_name , doctor_name)
+    {
+    cout << " filled constructor of residents \n";
+    _resident_name = resident_name ;
+    _resident_count ++ ;
+    _resident_id += _resident_count ;
+    }
+
+    void get_resident_id ()
+    { 
+    cout << "residnet id is " << _resident_id << endl ;
+    }
+
+
+    void get_surgeon_id ()
+    { 
+    clssurgeons::get_surgeon_id();
+    //cout << "surgeon id is " << clssurgeons::_surgeon_id << endl ; // private , can not call
+    }
+
+    void get_doctor_id ()
+    { 
+    clssurgeons::get_doctor_id();
+    //cout <<  "doctor id is " <<  clsdoctors::_doctor_id << endl ;
+    }
+
+
+
+};
+int clsresidents::_resident_count = 0 ;
 
 
 
 int main()
 {
-clspersons person[2] = { {"ahmed" , "ali" ,"gmail" } , {"moh" , "salah" ,"yahoo" }};
 
-person[0].show_email("rabet") ;
-cout << clspersons::get_count() << endl ;
-person[1].show_id();
-person[0].show_id();
+// clssurgeons surgeon[3] = {{"sur1" , "doc1"} , {"sur2" , "doc2"} , { "sur3" , "doc3" }} ;
 
-person[1].set_lastname("hoho");
-person[1].show_name();
+// clssurgeons::print_count();
+// surgeon[1].get_surgeon_id();
+// surgeon[1].get_doctor_id();
+// clsdoctors doctor[2] = {{"doc4"} , {"doc5"}} ;
 
-// clspersons personA ;
-// personA.show_name();
-// personA.show_name();
+// clssurgeons::print_count();
+// surgeon[1].get_surgeon_id();
+// surgeon[1].get_doctor_id();
+// doctor[1].get_doctor_id();
 
-clsstudents student(22 , "aaa") ;
-student.show_id();
-cout << student._salary ;
+
+clsresidents resident1 ;
+clsresidents resident2("res1") ;
+clssurgeons surgeon2 ("surg2") ;
+clsresidents resident3({"res3"} , {"sur4"} , {"doc6"}) ;
+
+resident3.get_resident_id();
+resident3.get_surgeon_id();
+resident3.get_doctor_id();
+
 
 }
+
+
