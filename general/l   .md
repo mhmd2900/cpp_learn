@@ -21,6 +21,16 @@ g++      test1.cpp            -o test1.exe   -g  -Wall                  \\\\\\  
 g++  test1.cpp     -o test1.exe   -g  -Wall ;    if ($?) { .\test1.exe } \\\\\\     build + run  
 
 
+//////////////////////////////////////
+g++: The GNU C++ compiler program
+-c (compile only)
+-o <filename> (output)
+
+-g (debug info)
+-Wall (all warnings)
+
+if ($?) { ... }                 if previous was true , proceed with the following 
+.\                              a mark for powershell
 
 =====================================================================================================================
                                                                  ⚠️⚠️⚠️ debug
